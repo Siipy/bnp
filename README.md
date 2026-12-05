@@ -1,6 +1,6 @@
 # Night Shift
 
-Campaign site for building nuclear power properly in Britain: clean power that works the night shift, alongside wind and solar. Keep the stations we have, build a fleet instead of one-offs, and stop gas setting the price of clean power.
+Campaign site for nuclear power, worldwide: the power that never clocks off. Wind and sun do the day shift; nuclear works the night. Keep the reactors we have, build fleets instead of one-offs, count nuclear as clean, and keep building renewables too.
 
 An independent citizens' campaign. Not affiliated with any energy company, industry body, government or political party.
 
@@ -11,9 +11,7 @@ index.html               the homepage
 privacy.html             privacy policy
 unsubscribe.html         one-click unsubscribe (link: unsubscribe.html?t=<token>)
 assets/style.css         styles
-assets/main.js           the Steady Line (one canvas, driven by scroll), live mix, sign-up, counter
-assets/week.js           the still week: Britain's grid, 4–10 Nov 2026, hourly, in GW
-data/still-week-2026-11.json   the same data as plain JSON
+assets/main.js           the trefoil and chain reaction (one canvas, driven by scroll), counters, sign-up
 assets/config.js         Supabase URL, publishable key and this site's campaign slug (night-shift)
 assets/supabase.js       tiny client for join_campaign / leave_campaign / campaign_star_count
 supabase/add-campaign.sql  adds the night-shift list to the shared database (run once)
@@ -27,21 +25,13 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## The picture
+## The look
 
-One canvas sits behind the page. It draws a real week of Britain's electricity as a landscape: nuclear along the bottom (the steady line), wind above it, and gas as smoke on top. As you scroll:
+Black, hazard yellow (#FFD400) and Cherenkov blue (#2F7BFF). Archivo at its widest and heaviest for display, Martian Mono for labels. Hazard-stripe details and a rotated hazard tape.
 
-1. **Hero:** the week draws itself in.
-2. **The still week:** a cursor moves to the moments in the text (Wed 20:00 wind at 10.7 GW, Sun 07:00 wind at 0.3 GW, Mon 17:00 gas at 24.9 GW) and the rest of the week dims.
-3. **The cliff:** the nuclear band splits into five strata, one per station. Heysham 1 and Hartlepool switch off (March 2028), then Heysham 2 and Torness (March 2030), and gas takes their place. Hinkley Point C appears as a dashed outline. This one is a schematic: each station gets an equal share.
-4. **Partners:** an illustration of the same week with three times as much nuclear, where the extra nuclear replaces gas. It's labelled on the page as an illustration, not a forecast.
+**The mark** is a radiation trefoil with a crescent moon for its core: the night shift. One canvas behind the page draws it big, slowly turning, with a Cherenkov glow and a live chain reaction: neutrons fly out from the core, split the nuclei scattered across the screen, and each split releases more. Scrolling moves the trefoil between scenes (hero, to the side behind stats, faint behind panels, beside the sign-up). Signing up sets off a burst.
 
-Under `prefers-reduced-motion` every scene shows its end state with no movement.
-
-## Data
-
-- **The week:** [Elexon BMRS](https://bmrs.elexon.co.uk/generation-by-fuel-type) `FUELHH`, half-hourly generation by fuel type, averaged to hours (UTC). Transmission-connected plants only: rooftop solar and small embedded wind aren't in it, which is why there is no solar layer. Gas is CCGT + OCGT. Two missing half-hours were interpolated. The week was chosen because it had the lowest average wind of any seven days in the winter months (November to February) since November 2025.
-- **Right now:** [NESO Carbon Intensity API](https://carbonintensity.org.uk/) `/generation`, fetched in the browser. If it fails, the chip stays hidden.
+Under `prefers-reduced-motion` nothing moves.
 
 ## Facts used
 
