@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsubscribe · Night Shift</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="mk"><circle cx="20" cy="20" r="17"/></clipPath><symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#3D8BFF"/><g clip-path="url(#mk)"><circle cx="20" cy="11" r="18.5" fill="#0C2340"/></g><circle cx="20" cy="20" r="17" fill="none" stroke="#9FD8FF" stroke-width="1.2"/><line x1="1" y1="28.2" x2="39" y2="28.2" stroke="#9FD8FF" stroke-width="1.2"/></symbol></defs></svg>
+<header class="top solid">
+  <a class="brand" href="./" aria-label="Night Shift, home"><svg><use href="#mark"/></svg><b>Night Shift</b></a>
+  <a class="clock-on mono" href="./#join">Clock on</a>
+</header>
+<main class="doc">
+  <h1>Clock off.</h1>
+  <div class="unsub" hidden>
+    <p>This will stop our emails and permanently delete your email address and name from the Night Shift list. Any other campaign you've joined isn't affected.</p>
+    <p><button type="button" class="submit leave-btn">Unsubscribe and delete my details</button></p>
+  </div>
+  <p class="unsub-msg" aria-live="polite"></p>
+  <p>Changed your mind later? You can always <a href="./#join">clock on again</a>. Questions: <a href="mailto:privacy@nightshift.energy">privacy@nightshift.energy</a> · <a href="privacy.html">Privacy policy</a></p>
+</main>
+<footer class="foot">
+  <a class="brand" href="./"><svg><use href="#mark"/></svg><b>Night Shift</b></a>
+  <p>An independent citizens' campaign. Not affiliated with any energy company, industry body, government or political party.</p>
+  <p class="mono"><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:privacy@nightshift.energy">privacy@nightshift.energy</a></p>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/supabase.js"></script>
+<script>
+(function () {
+  const box = document.querySelector(".unsub"), msg = document.querySelector(".unsub-msg"), btn = document.querySelector(".leave-btn");
+  const token = new URLSearchParams(location.search).get("t") || "";
+  const say = (text, cls) => { msg.textContent = text; msg.className = "unsub-msg " + (cls || ""); };
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
+    say("Please use the unsubscribe link from one of our emails, or email us and we'll remove you by hand.", "err");
+    return;
+  }
+  // Deleting needs a click, so email security scanners that open links can't unsubscribe people by accident.
+  box.hidden = false;
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; say("Removing you…");
+    try {
+      const removed = await window.empDb.leave(token);
+      box.hidden = true;
+      say(removed ? "Done. You're unsubscribed and your details have been deleted." : "You're not on our list, so there's nothing to delete. You won't hear from us.", "ok");
+    } catch (_) {
+      btn.disabled = false;
+      say("Something went wrong. Please try again, or email us and we'll remove you by hand.", "err");
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night Shift: clean power that works the night shift</title>
+<meta name="description" content="Wind and solar do the heavy lifting. On still, dark evenings Britain burns gas. Night Shift is an independent campaign for building nuclear power properly: a fleet, not one-offs.">
+<meta name="theme-color" content="#04070D">
+<meta property="og:title" content="Night Shift: clean power that works the night shift">
+<meta property="og:description" content="One still week in November, the wind dropped and gas filled the gap. One line didn't move.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Martian+Mono:wdth,wght@75..112.5,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="mk"><circle cx="20" cy="20" r="17"/></clipPath>
+    <symbol id="mark" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="#3D8BFF"/>
+      <g clip-path="url(#mk)"><circle cx="20" cy="11" r="18.5" fill="#0C2340"/></g>
+      <circle cx="20" cy="20" r="17" fill="none" stroke="#9FD8FF" stroke-width="1.2"/>
+      <line x1="1" y1="28.2" x2="39" y2="28.2" stroke="#9FD8FF" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="grid" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Night Shift, back to the top"><svg><use href="#mark"/></svg><b>Night Shift</b></a>
+  <a class="clock-on mono" href="#join">Clock on</a>
+</header>
+
+<main id="top">
+  <!-- 1. HERO -->
+  <section class="hero" data-scene="hero">
+    <div class="hero-copy">
+      <p class="kicker mono">Britain · a still week in November</p>
+      <h1 class="lines">
+        <span class="ln"><span>Clean power</span></span>
+        <span class="ln"><span>that works</span></span>
+        <span class="ln"><span>the <em>night shift.</em></span></span>
+      </h1>
+      <p class="lede">Wind and solar do the heavy lifting, and we want far more of both. But on a still, dark evening something has to keep the lights on. <strong>Right now that's gas. It could be nuclear.</strong></p>
+      <a class="cta" href="#week">See the week <svg><use href="#arrow"/></svg></a>
+    </div>
+    <p class="live mono" id="live" hidden><i></i><span></span></p>
+    <p class="fig mono"><span class="cap">Fig. 1: Britain's power, Wed 4 to Tue 10 Nov 2026<br></span><span class="k-n">Nuclear</span> · <span class="k-w">Wind</span> · <span class="k-g">Gas</span></p>
+  </section>
+
+  <!-- 2. THE STILL WEEK (sticky, scroll scrubs the week) -->
+  <section class="story" id="week" data-scene="week">
+    <div class="sticky">
+      <p class="readout mono" id="readout" aria-hidden="true"></p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="card"><p class="kicker mono">Wednesday 4 November</p><h2>The week started <em>windy.</em></h2><p>On Wednesday evening Britain's big wind farms were making <b>10.7 GW</b> of power.</p></div></div>
+      <div class="step"><div class="card"><p class="kicker mono">Sunday 8 November</p><h2>Then the wind <em>dropped.</em></h2><p>By Sunday morning they were making <b>0.3 GW</b>. Almost nothing, for days.</p></div></div>
+      <div class="step"><div class="card"><p class="kicker mono">Monday 9 November</p><h2>Gas filled <em>the gap.</em></h2><p>Gas plants were running at <b>24.9 GW</b> by Monday evening. And gas sets the price of everyone's power. <a href="https://endmarginalpricing.org/">That's its own fight.</a></p></div></div>
+      <div class="step"><div class="card"><p class="kicker mono">All week</p><h2>This line <em>didn't move.</em></h2><p>Britain's nuclear stations made about <b>5 GW</b>, hour after hour, day and night, wind or no wind. Clean power that works the night shift.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 3. THE CLIFF -->
+  <section class="story" id="cliff" data-scene="cliff">
+    <div class="sticky"><p class="stations mono" id="stations" aria-hidden="true"></p></div>
+    <div class="steps">
+      <div class="step"><div class="card"><p class="kicker mono">The problem</p><h2>The line is about to get <em>thinner.</em></h2><p>Britain made less nuclear power in 2025 than in any year since the 1980s. Most of our stations are old, and they're closing.</p></div></div>
+      <div class="step"><div class="card"><p class="kicker mono">March 2028</p><h2>Heysham 1 and Hartlepool <em>switch off.</em></h2><p>That's when EDF says they're due to stop generating.</p></div></div>
+      <div class="step"><div class="card"><p class="kicker mono">March 2030</p><h2>Then Heysham 2 and <em>Torness.</em></h2><p>That leaves Sizewell B, and the first reactor at Hinkley Point C, now aimed for 2030. When the nuclear line thins, gas fills that gap too. <strong>Unless we build.</strong></p></div></div>
+    </div>
+  </section>
+
+  <!-- 4. THE HONEST BIT -->
+  <section class="panel honest" data-scene="dim">
+    <p class="kicker mono">We'll be straight with you</p>
+    <h2 class="big">We built the last ones too slowly. <em>And far too expensively.</em></h2>
+    <div class="ledger">
+      <div class="entry">
+        <p class="mono">Hinkley Point C, Somerset</p>
+        <p class="nums"><span class="was">£18bn</span><svg><use href="#arrow"/></svg><span class="now">about £48bn</span></p>
+        <p>The cost when it was approved in 2016, and EDF's latest estimate in today's money. The first reactor has slipped to 2030.</p>
+      </div>
+      <div class="entry">
+        <p class="mono">Flamanville 3, Normandy</p>
+        <p class="nums"><span class="was">€3.3bn</span><svg><use href="#arrow"/></svg><span class="now">€23.7bn</span></p>
+        <p>The first estimate, and the French national audit office's count. Building started in 2007. It reached the grid in December 2024.</p>
+      </div>
+    </div>
+    <p class="turn">Both were first-of-a-kind builds in their countries, after a long gap in which Europe barely built reactors. <strong>That's the problem a fleet solves.</strong> Build the same design again and again, keep the teams together, and every one gets quicker. The United Arab Emirates poured first concrete at Barakah in July 2012 and had all four of its big reactors running by September 2024.</p>
+  </section>
+
+  <!-- 5. CLEAN AND SAFE -->
+  <section class="panel facts" data-scene="dim">
+    <p class="kicker mono">The bits people worry about</p>
+    <h2 class="big">As clean as wind. <em>As safe as wind.</em></h2>
+    <div class="compare">
+      <div class="col">
+        <h3>Carbon over a whole lifetime</h3>
+        <p class="unit mono">grams of CO₂ per kWh, from mining to dismantling</p>
+        <ol class="bars" data-max="970">
+          <li class="hl" style="--v:5.6"><span>Nuclear</span><b>5.6</b></li>
+          <li style="--v:11"><span>Onshore wind</span><b>11</b></li>
+          <li style="--v:439"><span>Gas</span><b>439</b></li>
+          <li style="--v:970"><span>Coal</span><b>970</b></li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>Deaths per unit of electricity</h3>
+        <p class="unit mono">per terawatt-hour, accidents and air pollution</p>
+        <ol class="bars" data-max="24.62">
+          <li class="hl" style="--v:.03"><span>Nuclear</span><b>0.03</b></li>
+          <li style="--v:.035"><span>Wind</span><b>0.035</b></li>
+          <li style="--v:2.82"><span>Gas</span><b>2.82</b></li>
+          <li style="--v:24.62"><span>Coal</span><b>24.62</b></li>
+        </ol>
+        <p class="note">The nuclear figure includes Chernobyl and Fukushima. Both were real disasters, and we don't pretend otherwise.</p>
+      </div>
+    </div>
+    <div class="waste">
+      <p class="kicker mono">And the waste?</p>
+      <p class="say">In October 2026 Finland granted the world's first operating licence for a permanent deep repository for spent fuel, in the bedrock at Olkiluoto. <em>It can be done. It is being done.</em></p>
+    </div>
+  </section>
+
+  <!-- 6. PARTNERS -->
+  <section class="story partners" id="partners" data-scene="partners">
+    <div class="sticky"><p class="fig mono illus">Illustration: the same week with three times as much nuclear. Not a forecast.</p></div>
+    <div class="steps">
+      <div class="step wide"><div class="card">
+        <p class="kicker mono">Not either, or</p>
+        <h2 class="big">The wind does its part. <em>Let's build the rest.</em></h2>
+        <p>Same week, same wind. With a thicker line under it, gas shrinks to a sliver. We're asking for four things:</p>
+        <ol class="asks">
+          <li><b>Keep the stations we have.</b> Run them for as long as they're safe, starting with Sizewell B to 2055.</li>
+          <li><b>Build a fleet, not one-offs.</b> One design at many sites: Sizewell C as Hinkley's copy, then small reactors at Wylfa and beyond.</li>
+          <li><b>Keep building wind and solar</b> as fast as we can. Nuclear isn't instead of them. It's for when they're resting.</li>
+          <li><b>Stop gas setting the price</b> of clean power, nuclear and wind alike.</li>
+        </ol>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 7. JOIN -->
+  <section id="join" class="join" data-scene="join">
+    <div class="join-copy">
+      <p class="kicker mono">Join the campaign</p>
+      <h2 class="huge">Clock <em>on.</em></h2>
+      <p>Add your name for clean power that keeps working when the wind drops. Every name makes the line a little longer.</p>
+      <p class="tally" id="tally" hidden><b id="tallyN">0</b><span>people have clocked on</span></p>
+      <form id="joinForm" novalidate>
+        <label><span>First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Sam"></label>
+        <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk" required></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consent"><span class="consent-text">Email me campaign updates from Night Shift. I can unsubscribe at any time.</span></label>
+        <button class="submit" type="submit"><span>Clock on</span><svg><use href="#arrow"/></svg></button>
+        <p class="form-msg" aria-live="polite"></p>
+        <p class="fine">Free, and only used to email you about this campaign. We never share or sell your details. <a href="privacy.html">Privacy policy</a>.</p>
+      </form>
+      <div class="done" id="done" hidden aria-live="polite">
+        <h3>You're on the shift.</h3>
+        <p>One name at a time, the line gets longer. Ask someone to clock on with you.</p>
+        <div class="share">
+          <button class="btn" type="button" id="shareBtn">Share</button>
+          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn" type="button" id="copyBtn">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SOURCES -->
+  <section class="sources" data-scene="dim">
+    <h2 class="mono">Sources</h2>
+    <ol>
+      <li>The week (4–10 Nov 2026): <a href="https://bmrs.elexon.co.uk/generation-by-fuel-type">Elexon BMRS, generation by fuel type (FUELHH)</a>, half-hourly, averaged to hours. Transmission-connected plants only, so rooftop solar and small wind farms aren't included. Gas is CCGT plus OCGT.</li>
+      <li>Right now: <a href="https://carbonintensity.org.uk/">NESO Carbon Intensity API</a>, current generation mix.</li>
+      <li>UK nuclear output in 2025, the lowest since the 1980s: <a href="https://assets.publishing.service.gov.uk/media/6aba96e8997a4b2950ccf02c/DUKES_2026_Chapter_5.pdf">DESNZ, DUKES 2026, chapter 5</a> (July 2026).</li>
+      <li>Station closing dates and Sizewell B: <a href="https://www.edfenergy.com/media-centre/2025-fleet-update">EDF, 2025 fleet update</a> (21 Jan 2026).</li>
+      <li>Hinkley Point C: <a href="https://www.carbonbrief.org/the-hinkley-c-new-nuclear-plant">Carbon Brief</a> (£18bn in 2016); <a href="https://www.edf.fr/en/2025-annual-results">EDF 2025 annual results</a> (Feb 2026); <a href="https://www.constructionenquirer.com/2026/02/22/me-delay-pushes-hinkley-c-first-reactor-start-up-back-a-year/">Construction Enquirer</a> (about £48bn in today's money, first reactor 2030).</li>
+      <li>Flamanville 3: <a href="https://www.connaissancedesenergies.org/afp/construction-de-reacteurs-epr-la-cour-des-comptes-sceptique-sur-la-credibilite-du-programme-250114">Cour des comptes via AFP</a> (Jan 2025); <a href="https://world-nuclear-news.org/articles/french-epr-starts-supplying-power">World Nuclear News</a> (grid connection, Dec 2024).</li>
+      <li>Barakah: <a href="https://wnn.world-nuclear.org/articles/construction-under-way-at-barakah">World Nuclear News</a> (first concrete, July 2012); <a href="https://www.mediaoffice.abudhabi/en/energy/unit-4-of-abu-dhabis-barakah-nuclear-energy-plant-begins-commercial-operations/">Abu Dhabi Media Office</a> (unit 4, Sept 2024).</li>
+      <li>Lifecycle carbon: <a href="https://ourworldindata.org/grapher/impacts-of-energy-sources">UNECE (2021) via Our World in Data</a>. Deaths per TWh: <a href="https://ourworldindata.org/safest-sources-of-energy">Our World in Data</a>.</li>
+      <li>Finland's repository: <a href="https://aljazeera.com/news/2026/10/23/finland-nearing-opening-of-worlds-first-permanent-nuclear-waste-repository">Al Jazeera</a> (23 Oct 2026).</li>
+      <li>Sizewell C and Wylfa: <a href="https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision">GOV.UK</a> (Jul 2025); <a href="https://www.gov.uk/government/news/wylfa-confirmed-as-site-for-uks-first-small-modular-reactor">GOV.UK</a> (Nov 2025).</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top"><svg><use href="#mark"/></svg><b>Night Shift</b></a>
+  <p>An independent citizens' campaign. Not affiliated with any energy company, industry body, government or political party.</p>
+  <p class="mono"><a href="privacy.html">Privacy</a> · <a href="https://endmarginalpricing.org/">End Marginal Pricing</a> · <a href="https://federalise.eu/">Federalise Europe</a></p>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/week.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
