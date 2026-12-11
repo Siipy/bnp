@@ -179,6 +179,7 @@ input.err{border-color:#FF5A3C}
   .hero{padding-top:92px}
   .slam{font-size:clamp(40px,12.6vw,64px)}
   .tag{font-size:9px}
+  .slam-3{font-size:clamp(56px,19vw,84px)}
   .lede{font-size:16px}
   .btn-y{padding:17px 22px}
   .stats{grid-template-columns:1fr}
